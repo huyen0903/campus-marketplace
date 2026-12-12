@@ -1,0 +1,9 @@
+CategoryID,CategoryName,ParentCategoryID,Description
+1,Electronics,,Devices and accessories
+2,Appliances,1,Small dorm appliances
+3,Books,,Textbooks and reading
+4,Furniture,,Dorm and apartment furniture
+5,Clothing,,Clothing and accessories
+6,Sports,,Sports and outdoors
+7,Tickets,,Campus event tickets
+8,Other,,Everything else

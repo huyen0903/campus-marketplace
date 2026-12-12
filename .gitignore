@@ -1,0 +1,13 @@
+# Submission packages and local backups
+/*.zip
+/milestone3/taskD.txt
+*.bak
+*.before-1901-fix
+
+# Local configuration and generated files
+.env
+.env.*
+!.env.example
+*.local.php
+__pycache__/
+*.py[cod]

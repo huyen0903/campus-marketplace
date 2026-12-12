@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Campus Marketplace Prototype</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <strong>Campus Marketplace</strong>
+      <nav>
+        <a href="#browse">Browse</a>
+        <a href="#detail">Messages</a>
+        <a href="#seller">Seller</a>
+        <a href="#reports">Reports</a>
+        <a href="#history">History</a>
+      </nav>
+    </header>
+    <main>
+      <section id="browse">
+        <h1>Browse listings</h1>
+        <p>Enter a product name or choose a category. Leave either price blank to search without that limit.</p>
+        <form>
+          <label>Search listings
+            <input type="search" name="keyword" placeholder="e.g., microwave">
+          </label>
+          <label>Category
+            <select name="category">
+              <option>All categories</option>
+              <option>Appliances</option>
+              <option>Books</option>
+              <option>Clothing</option>
+              <option>Electronics</option>
+              <option>Furniture</option>
+              <option>Other</option>
+              <option>Sports</option>
+              <option>Tickets</option>
+            </select>
+          </label>
+          <label>Minimum price ($)
+            <input name="min_price" type="number" min="0" step=".01" placeholder="e.g., 10.00">
+          </label>
+          <label>Maximum price ($)
+            <input name="max_price" type="number" min="0" step=".01" placeholder="e.g., 50.00">
+          </label>
+          <button type="button">Search</button>
+        </form>
+        <div class="grid">
+          <article>
+            <div class="photo">Appliances</div>
+            <h2>Compact dorm microwave</h2>
+            <b>$35.00</b>
+            <p>Good · Appliances · Jordan Smith</p>
+            <a href="#detail">View details</a>
+          </article>
+          <article>
+            <div class="photo">Books</div>
+            <h2>Database Systems textbook</h2>
+            <b>$28.00</b>
+            <p>Like new · Books · Morgan Lee</p>
+            <a href="#detail">View details</a>
+          </article>
+        </div>
+      </section>
+      <section id="detail">
+        <h1>Listing detail and messages</h1>
+        <article>
+          <h2>Compact dorm microwave · $35</h2>
+          <p>Clean 700-watt microwave, ideal for a dorm. Seller: Jordan Smith.</p>
+          <div class="thread">
+            <p>
+            <b>Buyer:</b> Is this still available?</p>
+            <p>
+            <b>Seller:</b> Yes, pickup near the library.</p>
+          </div>
+          <form>
+            <label class="field-wide">Message
+              <textarea name="body" placeholder="e.g., Can I pick it up on Friday?" required></textarea>
+            </label>
+            <label>Offer amount ($, optional)
+              <input name="offer" type="number" min=".01" step=".01" placeholder="e.g., 30.00">
+            </label>
+            <button type="button">Send message</button>
+            <button class="secondary" type="reset">Clear draft</button>
+          </form>
+        </article>
+      </section>
+      <section id="seller">
+        <h1>Seller dashboard</h1>
+        <div class="grid">
+          <article>
+            <h2 id="listing-form">Post or edit listing</h2>
+            <p>Enter the item name, price, and condition. Use the description to note any wear.</p>
+            <form>
+              <label class="field-wide">Listing title
+                <input name="title" value="Desk lamp" required>
+              </label>
+              <label>Category
+                <select name="category" required>
+                  <option>Electronics</option>
+                  <option>Furniture</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>Price ($)
+                <input name="price" type="number" min="0" step=".01" value="15" required>
+              </label>
+              <label>Condition
+                <select name="condition" required>
+                  <option>New</option>
+                  <option>Like new</option>
+                  <option selected>Good</option>
+                  <option>Fair</option>
+                </select>
+              </label>
+              <label class="field-wide">Description
+                <textarea name="description" required>Works well. Small scratch on the base.</textarea>
+              </label>
+              <button type="button">Save listing</button>
+            </form>
+          </article>
+          <article>
+            <h2>Incoming offers</h2>
+            <p>Microwave: $30 pending</p>
+            <button type="button">Accept</button> <button class="danger" type="button">Reject</button>
+            <h2>Own listings</h2>
+            <p>Desk lamp · Active</p>
+            <a href="#listing-form">Edit Desk lamp</a>
+            <button class="danger" type="button">Remove</button>
+          </article>
+        </div>
+      </section>
+      <section id="reports">
+        <h1>Reports and moderation</h1>
+        <div class="grid">
+          <article>
+            <h2>File report</h2>
+            <p>Choose what you’re reporting and tell the moderator what happened.</p>
+            <form>
+              <label>Report a
+                <select name="target_type" required>
+                  <option>Listing</option>
+                  <option>User</option>
+                </select>
+              </label>
+              <label>Listing or user ID
+                <input name="target_id" type="number" min="1" step="1" placeholder="e.g., 1" required>
+              </label>
+              <label class="field-wide">Reason for report
+                <textarea name="reason" placeholder="e.g., The listing description does not match the item." required></textarea>
+              </label>
+              <button type="button">Submit report</button>
+            </form>
+          </article>
+          <article>
+            <h2>Admin queue</h2>
+            <p>Report #4 · misleading listing · Open</p>
+            <button type="button">Flag</button> <button class="danger" type="button">Remove</button> <button type="button">Dismiss</button>
+          </article>
+        </div>
+      </section>
+      <section id="history">
+        <h1>History</h1>
+        <article>
+          <h2>Conversations and offers</h2>
+          <p>Microwave · $30 pending · 3 messages</p>
+          <h2>Completed sales</h2>
+          <p>Calculus textbook · sold for $22 on February 14</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

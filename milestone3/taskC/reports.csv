@@ -1,0 +1,26 @@
+ReportID,ReporterID,TargetListingID,TargetUserID,Reason,Status,ResolvedBy,ResolutionAction,CreatedAt,ResolvedAt
+1,4,201,,Synthetic moderation reason,open,,,2026-02-28 12:00:00,
+2,5,,102,Synthetic moderation reason,open,,,2026-02-27 12:00:00,
+3,6,203,,Synthetic moderation reason,open,,,2026-02-26 12:00:00,
+4,7,,104,Synthetic moderation reason,open,,,2026-02-25 12:00:00,
+5,8,205,,Synthetic moderation reason,open,,,2026-02-24 12:00:00,
+6,9,,106,Synthetic moderation reason,open,,,2026-02-23 12:00:00,
+7,10,207,,Synthetic moderation reason,open,,,2026-02-22 12:00:00,
+8,11,,108,Synthetic moderation reason,open,,,2026-02-21 12:00:00,
+9,12,209,,Synthetic moderation reason,open,,,2026-02-20 12:00:00,
+10,13,,110,Synthetic moderation reason,open,,,2026-02-19 12:00:00,
+11,14,211,,Synthetic moderation reason,dismissed,1,none,2026-02-18 12:00:00,2026-03-01 12:00:00
+12,15,,112,Synthetic moderation reason,dismissed,2,none,2026-02-17 12:00:00,2026-03-01 12:00:00
+13,16,213,,Synthetic moderation reason,dismissed,1,none,2026-02-16 12:00:00,2026-03-01 12:00:00
+14,17,,114,Synthetic moderation reason,dismissed,2,none,2026-02-15 12:00:00,2026-03-01 12:00:00
+15,18,215,,Synthetic moderation reason,dismissed,1,none,2026-02-14 12:00:00,2026-03-01 12:00:00
+16,19,,116,Synthetic moderation reason,dismissed,2,none,2026-02-13 12:00:00,2026-03-01 12:00:00
+17,20,217,,Synthetic moderation reason,dismissed,1,none,2026-02-12 12:00:00,2026-03-01 12:00:00
+18,21,,118,Synthetic moderation reason,resolved,2,user_suspended,2026-02-11 12:00:00,2026-03-01 12:00:00
+19,22,219,,Synthetic moderation reason,resolved,1,listing_removed,2026-02-10 12:00:00,2026-03-01 12:00:00
+20,23,,120,Synthetic moderation reason,resolved,2,user_suspended,2026-02-09 12:00:00,2026-03-01 12:00:00
+21,24,221,,Synthetic moderation reason,resolved,1,listing_removed,2026-02-08 12:00:00,2026-03-01 12:00:00
+22,25,,122,Synthetic moderation reason,resolved,2,user_suspended,2026-02-07 12:00:00,2026-03-01 12:00:00
+23,26,223,,Synthetic moderation reason,resolved,1,listing_removed,2026-02-06 12:00:00,2026-03-01 12:00:00
+24,27,,124,Synthetic moderation reason,resolved,2,user_suspended,2026-02-05 12:00:00,2026-03-01 12:00:00
+25,28,225,,Synthetic moderation reason,resolved,1,listing_removed,2026-02-04 12:00:00,2026-03-01 12:00:00

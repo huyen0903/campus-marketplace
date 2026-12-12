@@ -1,0 +1,59 @@
+Grace Pham - CSC 261 Milestone 3
+Task A: Normalization
+
+Assumptions and business-derived dependencies
+Milestone 2 uses stable surrogate IDs, unique email and category names, one conversation per listing and buyer, and at most one sale per listing. A user's buyer and seller roles depend on their activity, rather than on separate account types.
+
+Milestone 2 relation inventory
+User(UserID, Name, Email, PasswordHash, IsAdmin, IsSuspended, JoinDate)
+Category(CategoryID, Name, ParentCategoryID)
+Listing(ListingID, SellerID, CategoryID, Title, Description, Price, ItemCondition, Status, DatePosted)
+Conversation(ConversationID, ListingID, BuyerID, DateStarted)
+Message(MessageID, ConversationID, SenderID, Body, OfferAmount, OfferStatus, SentAt)
+Transaction(TransactionID, ListingID, BuyerID, SellerID, FinalPrice, TransactionDate)
+Report(ReportID, ReporterID, ReportedListingID, ReportedUserID, Reason, Status, ResolvedByAdminID)
+
+Changes from Milestone 2 to the implemented schema
+- User: Name became DisplayName, and JoinDate became CreatedAt. Role and Status replace IsAdmin and IsSuspended. PasswordHash was dropped because the course demo uses a session-backed account selector.
+- Category: Name became CategoryName and remains unique. Description was added.
+- Listing: DatePosted became CreatedAt. UpdatedAt was added. Listing age is still derived.
+- Conversation: DateStarted became CreatedAt. (ListingID, BuyerID) stays unique because each buyer has only one thread per listing.
+- Message: The attribute names stayed the same. A plain message now uses NULL for both offer fields instead of a "none" offer status. The CHECK requires a positive amount and a status when an offer is present.
+- Transaction: FinalPrice became SalePrice and TransactionDate became CompletedAt. ConversationID was added as a required foreign key to record the thread whose offer produced the sale. It is unique because a conversation is about one listing and only one completed sale is allowed for that listing.
+- Report: ReportedListingID and ReportedUserID became TargetListingID and TargetUserID. ResolvedByAdminID became ResolvedBy. ResolutionAction, CreatedAt and ResolvedAt were added to record the outcome and its timing.
+
+The FD sets below also apply to the corresponding Milestone 2 relations after mapping the names and removing the added fields. For original User, both determinants also determine PasswordHash. Its separate IsAdmin and IsSuspended flags are determined by those same keys. For original Transaction, the only candidate keys were TransactionID and ListingID. ConversationID is an alternate key only in the implemented Transaction. Each original relation is therefore in BCNF under the listed business rules.
+
+Functional dependencies in the implemented relations
+
+User(UserID, DisplayName, Email, Role, Status, CreatedAt)
+FDs: UserID -> all other attributes; Email -> all other attributes. Candidate keys {UserID}, {Email}; each determinant is a superkey, so BCNF.
+
+Category(CategoryID, CategoryName, ParentCategoryID, Description)
+FDs: CategoryID -> all other attributes; CategoryName -> all other attributes. Candidate keys {CategoryID}, {CategoryName}; both determinants are superkeys, so BCNF. ParentCategoryID is a recursive FK and does not determine the child.
+
+Listing(ListingID, SellerID, CategoryID, Title, Description, Price, ItemCondition, Status, CreatedAt, UpdatedAt)
+FD: ListingID -> every other attribute. Candidate key {ListingID}; its closure is the full relation. No title-based uniqueness rule exists. BCNF.
+
+Conversation(ConversationID, ListingID, BuyerID, CreatedAt)
+FDs: ConversationID -> ListingID, BuyerID, CreatedAt; (ListingID, BuyerID) -> ConversationID, CreatedAt. Candidate keys {ConversationID} and {ListingID, BuyerID}. The closure of {ListingID, BuyerID} is {ListingID, BuyerID, ConversationID, CreatedAt}. Neither ListingID nor BuyerID alone determines a thread, so the pair is minimal. Both determinants are superkeys, so BCNF.
+
+Message(MessageID, ConversationID, SenderID, Body, OfferAmount, OfferStatus, SentAt)
+FD: MessageID -> every other attribute. Candidate key {MessageID}; BCNF. OfferStatus is nullable exactly when OfferAmount is nullable, but neither value determines the other and this constraint is represented as a CHECK rather than a functional dependency.
+
+Transaction(TransactionID, ListingID, ConversationID, BuyerID, SellerID, SalePrice, CompletedAt)
+FDs: TransactionID -> all other attributes. ListingID -> all other attributes because the same listing can be sold only once. ConversationID -> ListingID because each thread is about one listing. Applying ListingID -> all other attributes shows that the closure of {ConversationID} is the full relation. Tasks C and D enforce this key with UNIQUE and NOT NULL. Candidate keys are {TransactionID}, {ListingID}, and {ConversationID}. Each determinant is a superkey, so the relation is in BCNF. Buyer and seller consistency with Conversation and Listing is a cross-table rule.
+
+Report(ReportID, ReporterID, TargetListingID, TargetUserID, Reason, Status, ResolvedBy, ResolutionAction, CreatedAt, ResolvedAt)
+FD: ReportID -> all other attributes. Candidate key {ReportID}; BCNF. Exactly one target and resolution completeness are CHECK constraints, not FDs. ResolvedBy must reference an admin, enforced by application transaction.
+
+BCNF decomposition result
+No relation violates BCNF under the stated business dependencies, so no split or 3NF exception is necessary. A decomposition would add joins without removing a non-superkey dependency. The final relations are therefore trivially lossless and preserve all listed dependencies. Cross-relation business rules remain enforced by foreign keys, CHECK/UNIQUE constraints, and locked application transactions.
+
+Exact Tasks C/D schema and primary keys
+User[PK UserID, AK Email]; Category[PK CategoryID, AK CategoryName]; Listing[PK ListingID]; Conversation[PK ConversationID, AK(ListingID,BuyerID)]; Message[PK MessageID]; Transaction[PK TransactionID, AK ListingID, AK ConversationID]; Report[PK ReportID]. See taskC/create.sql for exact types, nullability, constraints, and referential actions.
+
+Implementation notes
+Offer data stays on Message. Listing age can be computed from CreatedAt. ResolutionAction records the moderation decision. Status removal preserves listing history; a true DELETE is permitted only for an owned unsold listing without Conversation or Report dependents.
+
+The category parent foreign key requires an existing parent. An acyclic hierarchy is maintained in the fixture data because categories have no edit workflow. The sale-party and report-target/resolver foreign keys use restrictive defaults, rather than cascaded updates, for compatibility with the checks on those fields. These referential-action choices leave the functional dependencies and candidate keys unchanged.
